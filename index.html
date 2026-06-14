@@ -3,823 +3,748 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clinical Research Fellowship | NYU Medical Center</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <title>NYU Medical Center — Clinical Research Fellowship | Dr. Hamid Fazal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --nyu-violet: #57068c;
-            --nyu-violet-light: #6b0fad;
-            --nyu-gold: #f4b942;
+            --navy: #0f2744;
+            --navy-deep: #091a30;
+            --teal: #1a5f5a;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --gold-pale: #faf4e6;
             --cream: #faf8f5;
-            --warm-gray: #f5f2ed;
-            --charcoal: #1a1a2e;
-            --slate: #4a5568;
-            --light-slate: #718096;
+            --warm: #f5f1ec;
+            --ink: #1a1a1a;
+            --muted: #5a5a5a;
+            --light: #8a8a8a;
+            --white: #ffffff;
+            --border: rgba(0,0,0,0.07);
+            --shadow-sm: 0 2px 12px rgba(15,39,68,0.06);
+            --shadow-md: 0 8px 40px rgba(15,39,68,0.10);
+            --shadow-lg: 0 20px 60px rgba(15,39,68,0.14);
+            --grad-dark: linear-gradient(135deg, #0f2744 0%, #1a3a52 60%, #1a5f5a 100%);
+            --grad-gold: linear-gradient(135deg, #c9a84c 0%, #e8d5a3 50%, #c9a84c 100%);
+            --grad-hero: linear-gradient(160deg, #080f1e 0%, #0f2744 50%, #0a1f3a 100%);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', sans-serif;
             background: var(--cream);
-            color: var(--charcoal);
+            color: var(--ink);
+            line-height: 1.8;
             overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
+        h1, h2, h3 { font-family: 'Lora', serif; font-weight: 700; letter-spacing: -0.02em; }
+        h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+        em { font-style: italic; font-family: 'Lora', serif; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(8,15,30,0.92);
+            backdrop-filter: blur(18px);
+            z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; height: 68px;
+            border-bottom: 1px solid rgba(201,168,76,0.15);
         }
-        ::-webkit-scrollbar-track {
-            background: var(--warm-gray);
+        .nav-home {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.88rem; font-weight: 700;
+            color: rgba(255,255,255,0.75); text-decoration: none;
+            display: flex; align-items: center; gap: 8px;
+            transition: color 0.2s;
         }
-        ::-webkit-scrollbar-thumb {
-            background: var(--nyu-violet);
-            border-radius: 3px;
+        .nav-home:hover { color: var(--gold); }
+        .nav-home::before { content: '←'; color: var(--gold); }
+        .nav-title {
+            font-family: 'Lora', serif;
+            font-size: 0.95rem; font-style: italic;
+            color: rgba(255,255,255,0.35); font-weight: 400;
         }
 
-        /* Typography */
-        .font-serif {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-        }
-        .font-sans {
-            font-family: 'Inter', system-ui, sans-serif;
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--grad-hero);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 9rem 5% 6rem;
+            position: relative; overflow: hidden;
+            text-align: center;
         }
 
-        /* Hero Animation */
-        .hero-bg {
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-bg::before {
+        /* Subtle NYC skyline suggestion via radial glow */
+        .hero::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: 
-                radial-gradient(ellipse at 20% 50%, rgba(87, 6, 140, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(244, 185, 66, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 80%, rgba(87, 6, 140, 0.05) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(1deg); }
-            66% { transform: translate(-20px, 20px) rotate(-1deg); }
-        }
-
-        /* Text Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-        .reveal-delay-4 { transition-delay: 0.4s; }
-        .reveal-delay-5 { transition-delay: 0.5s; }
-
-        /* Line Animation */
-        .line-draw {
-            width: 0;
-            height: 1px;
-            background: linear-gradient(90deg, var(--nyu-violet), var(--nyu-gold));
-            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .line-draw.visible {
-            width: 100%;
-        }
-
-        /* Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 
-                0 4px 6px -1px rgba(0, 0, 0, 0.05),
-                0 10px 15px -3px rgba(0, 0, 0, 0.05),
-                0 0 0 1px rgba(87, 6, 140, 0.05);
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 
-                0 20px 25px -5px rgba(0, 0, 0, 0.08),
-                0 10px 10px -5px rgba(0, 0, 0, 0.04),
-                0 0 0 1px rgba(87, 6, 140, 0.1);
-        }
-
-        /* Timeline */
-        .timeline-line {
-            position: absolute;
-            left: 24px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--nyu-violet), var(--nyu-gold), transparent);
-        }
-        .timeline-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--nyu-violet);
-            border: 3px solid var(--cream);
-            box-shadow: 0 0 0 2px var(--nyu-violet);
-            position: relative;
-            z-index: 10;
-            transition: all 0.3s ease;
-        }
-        .timeline-item:hover .timeline-dot {
-            transform: scale(1.3);
-            box-shadow: 0 0 0 3px var(--nyu-violet), 0 0 20px rgba(87, 6, 140, 0.3);
-        }
-
-        /* Quote Styling */
-        .quote-mark {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 8rem;
-            line-height: 1;
-            color: var(--nyu-violet);
-            opacity: 0.15;
-            position: absolute;
-            top: -20px;
-            left: -10px;
-            pointer-events: none;
-        }
-
-        /* Image Hover Effect */
-        .img-hover {
-            overflow: hidden;
-            border-radius: 12px;
-        }
-        .img-hover img {
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .img-hover:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Magnetic Button */
-        .magnetic-btn {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        .magnetic-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: var(--nyu-violet);
-            border-radius: 50%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+            top: 60%; left: 50%;
             transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-        .magnetic-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-        .magnetic-btn span {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Parallax Text */
-        .parallax-text {
-            will-change: transform;
-        }
-
-        /* Gradient Text */
-        .gradient-text {
-            background: linear-gradient(135deg, var(--nyu-violet), var(--nyu-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* Stagger Children */
-        .stagger-children > * {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .stagger-children.visible > *:nth-child(1) { animation: staggerIn 0.6s 0.1s forwards; }
-        .stagger-children.visible > *:nth-child(2) { animation: staggerIn 0.6s 0.2s forwards; }
-        .stagger-children.visible > *:nth-child(3) { animation: staggerIn 0.6s 0.3s forwards; }
-        .stagger-children.visible > *:nth-child(4) { animation: staggerIn 0.6s 0.4s forwards; }
-        .stagger-children.visible > *:nth-child(5) { animation: staggerIn 0.6s 0.5s forwards; }
-        .stagger-children.visible > *:nth-child(6) { animation: staggerIn 0.6s 0.6s forwards; }
-
-        @keyframes staggerIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Noise Texture Overlay */
-        .noise-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             pointer-events: none;
-            opacity: 0.03;
-            z-index: 9999;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
         }
 
-        /* Custom Selection */
-        ::selection {
-            background: rgba(87, 6, 140, 0.2);
-            color: var(--nyu-violet);
+        .hero-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.72rem; font-weight: 700;
+            letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.6rem;
+            position: relative; z-index: 1;
         }
 
-        /* Smooth Image Loading */
-        .img-load {
-            opacity: 0;
-            transition: opacity 0.8s ease;
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            position: relative; z-index: 1;
         }
-        .img-load.loaded {
-            opacity: 1;
-        }
-
-        /* Number Counter Animation */
-        .counter {
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Horizontal Scroll Section */
-        .horizontal-scroll {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            padding: 2rem 0;
-        }
-        .horizontal-scroll::-webkit-scrollbar {
-            display: none;
-        }
-        .horizontal-scroll > * {
-            scroll-snap-align: start;
-            flex-shrink: 0;
+        .hero h1 em {
+            color: var(--gold-light);
+            display: block;
+            font-size: 0.55em;
+            font-weight: 400;
+            margin-top: 0.5rem;
+            letter-spacing: 0.02em;
         }
 
-        /* Responsive Typography Scale */
-        @media (max-width: 640px) {
-            .hero-title {
-                font-size: 2.5rem !important;
-            }
-            .section-title {
-                font-size: 2rem !important;
-            }
+        .hero-sub {
+            font-size: 1.02rem;
+            color: rgba(255,255,255,0.48);
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            font-weight: 400;
+            position: relative; z-index: 1;
+            line-height: 1.9;
+        }
+
+        .hero-stats {
+            display: flex; gap: 1px;
+            position: relative; z-index: 1;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 14px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .hero-stat {
+            padding: 1.4rem 2.6rem;
+            background: rgba(255,255,255,0.03);
+            text-align: center;
+            border-right: 1px solid rgba(201,168,76,0.12);
+            transition: background 0.3s;
+        }
+        .hero-stat:last-child { border-right: none; }
+        .hero-stat:hover { background: rgba(201,168,76,0.06); }
+        .hero-stat-num {
+            display: block;
+            font-family: 'Lora', serif;
+            font-size: 1.75rem; font-weight: 700;
+            color: var(--gold-light);
+            line-height: 1; margin-bottom: 0.3rem;
+        }
+        .hero-stat-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .scroll-cue {
+            position: absolute; bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center;
+            gap: 6px; z-index: 1;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+        .scroll-cue span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.25); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; }
+        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent); }
+        @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+        /* ── INTRO BAND ── */
+        .intro-band {
+            background: var(--navy-deep);
+            border-top: 3px solid var(--gold);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            padding: 2.4rem 5%;
+        }
+        .intro-band-inner {
+            max-width: 860px; margin: 0 auto;
+            font-family: 'Lora', serif;
+            font-size: 1.18rem; font-style: italic;
+            color: rgba(255,255,255,0.8); line-height: 1.9;
+            text-align: center;
+        }
+        .intro-band-inner strong { font-style: normal; font-weight: 700; color: var(--gold-light); }
+
+        /* ── PAGE BODY ── */
+        .page-body { max-width: 1100px; margin: 0 auto; padding: 5rem 5%; }
+
+        .section-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.2em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.6rem;
+            display: block;
+        }
+        .section-title { font-size: 1.85rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.2; }
+        .section-rule { width: 40px; height: 3px; background: var(--grad-gold); border-radius: 2px; margin-bottom: 2.5rem; }
+
+        /* ── STORY BLOCKS ── */
+        .story-block {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3.5rem;
+            margin-bottom: 5rem;
+            align-items: start;
+        }
+        .story-block.reverse { grid-template-columns: 2fr 1fr; }
+        .story-block.reverse .story-aside { order: 2; }
+        .story-block.reverse .story-main { order: 1; }
+
+        .story-main p {
+            font-size: 1.02rem; color: var(--muted);
+            line-height: 1.95; margin-bottom: 1.3rem;
+            text-align: justify;
+        }
+        .story-main p:last-child { margin-bottom: 0; }
+        .story-main p.lead {
+            font-family: 'Lora', serif;
+            font-size: 1.12rem; color: var(--ink);
+            line-height: 1.85;
+        }
+
+        /* ── ASIDE CARDS ── */
+        .aside-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            position: sticky; top: 90px;
+        }
+        .aside-card .card-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 0.8rem;
+        }
+        .aside-card h4 { font-size: 1.02rem; color: var(--navy); margin-bottom: 0.5rem; line-height: 1.35; }
+        .aside-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+        .aside-card .divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
+
+        .aside-tag {
+            display: inline-block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            padding: 0.2rem 0.75rem; border-radius: 20px;
+            margin: 0.2rem 0.2rem 0 0;
+        }
+        .aside-tag.teal { background: rgba(26,95,90,0.08); color: var(--teal); border: 1px solid rgba(26,95,90,0.15); }
+        .aside-tag.navy { background: rgba(15,39,68,0.07); color: var(--navy); border: 1px solid rgba(15,39,68,0.12); }
+        .aside-tag.gold { background: rgba(201,168,76,0.1); color: #7a5e1a; border: 1px solid rgba(201,168,76,0.25); }
+
+        /* ── PULLQUOTE ── */
+        .pullquote {
+            border-left: 4px solid var(--gold);
+            padding: 1.5rem 2rem;
+            margin: 2.2rem 0;
+            background: var(--gold-pale);
+            border-radius: 0 12px 12px 0;
+        }
+        .pullquote p {
+            font-family: 'Lora', serif;
+            font-size: 1.12rem; font-style: italic;
+            color: var(--navy); line-height: 1.8; margin: 0;
+        }
+
+        /* ── DARK FEATURE BAND ── */
+        .feature-band {
+            background: var(--grad-dark);
+            border-radius: 24px;
+            padding: 4rem;
+            margin: 4rem 0;
+            position: relative; overflow: hidden;
+        }
+        .feature-band::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+        }
+        .feature-band .section-label { margin-bottom: 8px; }
+        .feature-band h2 {
+            font-family: 'Lora', serif;
+            font-size: 1.6rem; color: var(--white);
+            margin-bottom: 1rem; position: relative; z-index: 1;
+        }
+        .feature-band h2 em { color: var(--gold-light); }
+        .feature-band > p {
+            color: rgba(255,255,255,0.55);
+            font-size: 0.98rem; max-width: 700px;
+            line-height: 1.9; position: relative; z-index: 1;
+            margin-bottom: 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.4rem;
+            margin-top: 2.5rem;
+            position: relative; z-index: 1;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-top: 2px solid rgba(201,168,76,0.4);
+            border-radius: 14px;
+            padding: 1.8rem;
+        }
+        .feature-card .icon { font-size: 1.5rem; margin-bottom: 10px; display: block; }
+        .feature-card h4 { font-family: 'Lora', serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+        .feature-card p { font-size: 0.84rem; color: rgba(255,255,255,0.52); line-height: 1.7; }
+
+        /* ── REISBERG TRIBUTE ── */
+        .mentor-block {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            margin: 4rem 0;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        .mentor-left { text-align: center; }
+        .mentor-monogram {
+            width: 100px; height: 100px;
+            background: var(--grad-dark);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            font-family: 'Lora', serif;
+            font-size: 2rem; color: var(--gold-light);
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+        }
+        .mentor-left h4 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+        .mentor-left p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+        .mentor-right h2 { font-size: 1.6rem; color: var(--navy); margin-bottom: 1rem; }
+        .mentor-right p { font-size: 0.97rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+        .mentor-right p:last-child { margin-bottom: 0; }
+
+        /* ── SKILLS SECTION ── */
+        .skills-section {
+            background: var(--warm);
+            border-radius: 20px;
+            padding: 3.5rem;
+            margin: 4rem 0;
+            border-left: 5px solid var(--gold);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2.5rem;
+        }
+        .skill-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.6rem;
+            border-top: 3px solid var(--gold);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .skill-card h4 { font-size: 0.9rem; color: var(--navy); margin-bottom: 0.5rem; }
+        .skill-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+        /* ── LEGACY BAND ── */
+        .legacy-band {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 4rem;
+            margin: 4rem 0;
+            text-align: center;
+            position: relative; overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        .legacy-band::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .legacy-band h3 {
+            font-size: 1.7rem; color: var(--white);
+            margin-bottom: 1.2rem; position: relative; z-index: 1;
+        }
+        .legacy-band h3 em { color: var(--gold-light); }
+        .legacy-band p {
+            font-size: 0.97rem; color: rgba(255,255,255,0.65);
+            line-height: 1.9; max-width: 700px;
+            margin: 0 auto; position: relative; z-index: 1;
+        }
+        .legacy-band p strong { color: var(--gold-light); font-weight: 600; }
+
+        /* ── BRIDGE ── */
+        .bridge-band {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3.5rem;
+            margin: 4rem 0;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--teal);
+        }
+        .bridge-band p {
+            font-size: 1.02rem; color: var(--muted);
+            line-height: 1.95; margin-top: 1.5rem;
+            text-align: justify;
+        }
+
+        /* ── PORTFOLIO NAV ── */
+        .portfolio-nav {
+            background: var(--navy-deep);
+            padding: 56px 24px;
+            text-align: center;
+        }
+        .portfolio-nav .nav-eyebrow {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.68rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+        }
+        .portfolio-nav h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem; color: rgba(255,255,255,0.9);
+            margin-bottom: 8px; font-weight: 600;
+        }
+        .portfolio-nav p { font-size: 0.88rem; color: rgba(255,255,255,0.38); margin-bottom: 32px; }
+        .pill-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .pill-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.82rem; font-weight: 600;
+            padding: 10px 22px; border-radius: 30px;
+            text-decoration: none; transition: all 0.25s ease;
+            letter-spacing: 0.02em;
+        }
+        .pill-link.gold-fill { background: var(--gold); color: var(--ink); border: 2px solid var(--gold); }
+        .pill-link.gold-fill:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+        .pill-link.outline { background: transparent; color: rgba(255,255,255,0.7); border: 2px solid rgba(255,255,255,0.18); }
+        .pill-link.outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: rgba(4,9,18,0.98);
+            text-align: center; padding: 20px;
+            color: rgba(255,255,255,0.25);
+            font-size: 0.75rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.06em;
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+
+        /* ── FADE ── */
+        .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .fade-up.visible { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .story-block, .story-block.reverse { grid-template-columns: 1fr; }
+            .story-block.reverse .story-aside, .story-block.reverse .story-main { order: unset; }
+            .aside-card { position: static; }
+            .mentor-block { grid-template-columns: 1fr; text-align: center; }
+            .hero-stats { flex-direction: column; border-radius: 12px; }
+            .hero-stat { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.12); }
+            .hero-stat:last-child { border-bottom: none; }
+            .feature-band, .skills-section, .bridge-band, .legacy-band { padding: 2.5rem 1.8rem; }
+            .page-body { padding: 3.5rem 5%; }
         }
     </style>
-<base target="_blank">
 </head>
 <body>
-    <!-- Noise Texture -->
-    <div class="noise-overlay"></div>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex items-center justify-between">
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#57068c] to-[#6b0fad] flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
-                        <span class="text-white font-serif text-lg font-bold">NY</span>
-                    </div>
-                    <span class="font-serif text-lg font-semibold text-[#1a1a2e] hidden sm:block">NYU Medical Center</span>
-                </a>
-                <div class="hidden md:flex items-center gap-8">
-                    <a href="#journey" class="text-sm font-medium text-[#4a5568] hover:text-[#57068c] transition-colors relative group">
-                        Journey
-                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#57068c] transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#research" class="text-sm font-medium text-[#4a5568] hover:text-[#57068c] transition-colors relative group">
-                        Research
-                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#57068c] transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#mentorship" class="text-sm font-medium text-[#4a5568] hover:text-[#57068c] transition-colors relative group">
-                        Mentorship
-                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#57068c] transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    <a href="#legacy" class="text-sm font-medium text-[#4a5568] hover:text-[#57068c] transition-colors relative group">
-                        Legacy
-                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-[#57068c] transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                </div>
-                <button class="md:hidden p-2 text-[#4a5568] hover:text-[#57068c] transition-colors">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
+<!-- NAV -->
+<nav>
+    <a href="https://hamidfazal.github.io/" class="nav-home">Dr. Hamid Fazal</a>
+    <span class="nav-title">NYU Medical Center — Clinical Research Fellowship</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <p class="hero-eyebrow">American Chapter · Part I · New York City</p>
+    <h1>
+        At the Frontier of the<br/>Human Mind
+        <em>NYU Medical Center · Aging & Dementia Research Center · 2005–2006</em>
+    </h1>
+    <p class="hero-sub">
+        One year inside one of the world's foremost neurocognitive research environments — working directly under a global pioneer, at the absolute edge of what medicine understood about the aging brain.
+    </p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <span class="hero-stat-num">2005–06</span>
+            <span class="hero-stat-label">Fellowship Year</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">NYU</span>
+            <span class="hero-stat-label">Medical Center, New York</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">Prof.</span>
+            <span class="hero-stat-label">Barry Reisberg · Mentor</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">Global</span>
+            <span class="hero-stat-label">Dementia Research Frontier</span>
+        </div>
+    </div>
+    <div class="scroll-cue">
+        <span>Read the story</span>
+        <div class="scroll-line"></div>
+    </div>
+</div>
+
+<!-- INTRO BAND -->
+<div class="intro-band">
+    <p class="intro-band-inner">
+        In February 2005, I stepped off a plane into New York City and into the most intellectually demanding environment of my career — the <strong>Aging and Dementia Research Center</strong> of NYU Medical Center, housed within the historic <strong>Millhauser Laboratories</strong> of the Silberstein Alzheimer's Institute. What followed was a year that permanently reshaped how I think as a physician.
+    </p>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+    <!-- ARRIVAL -->
+    <div class="story-block fade-up">
+        <div class="story-aside">
+            <div class="aside-card">
+                <p class="card-eyebrow">The Institution</p>
+                <h4>NYU Medical Center — Silberstein Alzheimer's Institute</h4>
+                <p>The Aging and Dementia Research Center, based in the historic Millhauser Laboratories, was among the world's premier environments for neurocognitive research — operating at the intersection of clinical care, longitudinal patient study, and cutting-edge dementia science.</p>
+                <div class="divider"></div>
+                <span class="aside-tag navy">New York City</span>
+                <span class="aside-tag gold">Alzheimer's Research</span>
+                <span class="aside-tag teal">Clinical Fellowship</span>
             </div>
         </div>
-    </nav>
+        <div class="story-main">
+            <span class="section-label">February 2005 · New York City</span>
+            <h2 class="section-title">Arriving at the <em>Edge of What Medicine Knew</em></h2>
+            <div class="section-rule"></div>
+            <p class="lead">
+                There are moments in a physician's career that divide everything into before and after. For me, arriving at NYU Medical Center in February 2005 was one of those moments.
+            </p>
+            <p>
+                Joining the Aging and Dementia Research Center as a Clinical Research Fellow meant stepping into an environment operating at the absolute frontier of global neurocognitive science. This was not a peripheral research posting — it was the Silberstein Alzheimer's Institute, housed in the historic Millhauser Laboratories, one of the most respected addresses in dementia research in the world.
+            </p>
+            <p>
+                The environment demanded everything. Patient volumes were immense, academic expectations were exacting, and the clinical questions being asked — about how the brain deteriorates, how that deterioration can be staged, measured, and one day interrupted — were among the most consequential in all of medicine. Arriving here from Karachi, I understood immediately that this fellowship would either make me or break me. It made me.
+            </p>
+        </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-screen flex items-center relative">
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#faf8f5]"></div>
+    <!-- MENTOR -->
+    <div class="mentor-block fade-up">
+        <div class="mentor-left">
+            <div class="mentor-monogram">BR</div>
+            <h4>Professor Barry Reisberg, MD</h4>
+            <p>Professor of Psychiatry<br/>NYU School of Medicine<br/>Pioneer in Dementia Staging</p>
+        </div>
+        <div class="mentor-right">
+            <span class="section-label">Direct Supervision & Mentorship</span>
+            <h2>Working Under a <em>Global Pioneer</em></h2>
+            <p>
+                Professor Barry Reisberg needs little introduction to anyone working in geriatric psychiatry or dementia research. His landmark work on dementia staging — the Global Deterioration Scale, the Brief Cognitive Rating Scale, the FAST scale — had already reshaped international clinical protocols and given the world a systematic language for understanding Alzheimer's disease progression long before I joined his team.
+            </p>
+            <p>
+                To serve as a fellow on his core team was to operate inside a living institution of neurocognitive science. Every case discussion, every patient encounter, every data review carried the intellectual weight of decades of foundational research. Dr. Reisberg's standard was exacting — precision in observation, rigour in documentation, and an absolute refusal to accept ambiguity in clinical assessment. Those standards became mine.
+            </p>
+            <p>
+                Beyond the research laboratory, I was entrusted to support Dr. Reisberg during his private patient consultations — conducted in a dedicated residential suite nearby — an arrangement that demanded clinical empathy, absolute discretion, and the ability to manage complex longitudinal patient relationships with seamless care.
+            </p>
+        </div>
+    </div>
 
-        <div class="max-w-7xl mx-auto px-6 py-32 relative z-10 w-full">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-8">
-                    <div class="reveal">
-                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#57068c]/10 text-[#57068c] text-sm font-medium tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-[#57068c] animate-pulse"></span>
-                            Clinical Research Fellowship
-                        </span>
-                    </div>
-
-                    <h1 class="hero-title font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-[#1a1a2e] leading-[1.1] reveal reveal-delay-1">
-                        The Crucible of <span class="gradient-text italic">Clinical Research</span>
-                    </h1>
-
-                    <div class="line-draw reveal reveal-delay-2" style="max-width: 200px;"></div>
-
-                    <p class="text-xl text-[#4a5568] leading-relaxed max-w-lg reveal reveal-delay-3">
-                        A transformative journey at NYU Medical Center's Aging and Dementia Research Center, where rigorous science meets compassionate care.
-                    </p>
-
-                    <div class="flex items-center gap-6 reveal reveal-delay-4">
-                        <a href="#journey" class="magnetic-btn inline-flex items-center gap-2 px-8 py-4 bg-[#57068c] text-white rounded-full font-medium text-sm hover:shadow-lg hover:shadow-[#57068c]/30 transition-all duration-300">
-                            <span>Begin the Journey</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                        </a>
-                        <span class="text-sm text-[#718096] font-medium">2005 — 2006</span>
-                    </div>
-                </div>
-
-                <div class="relative reveal reveal-delay-3">
-                    <div class="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#57068c]/20 to-transparent z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" 
-                             alt="Medical Research Laboratory" 
-                             class="w-full h-full object-cover img-load"
-                             onload="this.classList.add('loaded')">
-                    </div>
-                    <div class="absolute -bottom-6 -left-6 glass-card p-6 rounded-xl max-w-xs">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="w-10 h-10 rounded-full bg-[#f4b942]/20 flex items-center justify-center">
-                                <svg class="w-5 h-5 text-[#f4b942]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                            </div>
-                            <span class="font-serif text-lg font-semibold text-[#1a1a2e]">Millhauser Laboratories</span>
-                        </div>
-                        <p class="text-sm text-[#718096]">Silberstein Alzheimer's Institute</p>
-                    </div>
-                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-[#f4b942]/10 rounded-full blur-2xl"></div>
-                </div>
+    <!-- THE WORK -->
+    <div class="story-block reverse fade-up">
+        <div class="story-main">
+            <span class="section-label">Daily Clinical Life</span>
+            <h2 class="section-title">What the Days <em>Actually Looked Like</em></h2>
+            <div class="section-rule"></div>
+            <p>
+                The fellowship was not a comfortable academic rotation. Days began early and extended late — often into the night — driven by the volume of research protocols running simultaneously and the demands of a patient population that required meticulous longitudinal tracking. This was the kind of environment where sustained intellectual effort was simply the baseline expectation.
+            </p>
+            <p>
+                My responsibilities spanned both the research laboratory and direct patient care. Within the Millhauser Laboratories, I was embedded in the management of clinical research workflows — contributing to neurocognitive assessment protocols, tracking patient data across longitudinal studies, and supporting the operational demands of a high-output academic research programme. The methodology was rigorous: careful documentation, structured assessment instruments, and an emphasis on reproducibility that reflected the FDA-level standards the team operated under.
+            </p>
+            <div class="pullquote">
+                <p>Dementia research teaches a particular kind of clinical patience — the understanding that the brain's story unfolds over years, not hours, and that only meticulous longitudinal observation can reveal what a single assessment never could.</p>
+            </div>
+            <p>
+                Alongside the research work, I supported Dr. Reisberg in his private patient consultations. Managing these deeply personal, longitudinal clinical relationships — with patients and families navigating some of the most frightening diagnoses in medicine — demanded a level of care and communication that no textbook teaches. It was in these quieter, more intimate settings that the human dimension of neurocognitive disease became most vivid to me.
+            </p>
+        </div>
+        <div class="story-aside">
+            <div class="aside-card">
+                <p class="card-eyebrow">Research Environment</p>
+                <h4>The Millhauser Laboratories</h4>
+                <div class="divider"></div>
+                <p>One of the most storied research addresses in American academic medicine — home to decades of foundational dementia science and the institutional base for Professor Reisberg's landmark longitudinal work.</p>
+                <div class="divider"></div>
+                <p><strong style="color:var(--navy)">Research Scope:</strong> Alzheimer's disease staging and progression, neurocognitive assessment methodology, longitudinal patient tracking, treatment trial protocols</p>
+                <div class="divider"></div>
+                <p><strong style="color:var(--navy)">Care Setting:</strong> Both public research infrastructure and private longitudinal patient consultations — requiring dual competency in research rigour and elite clinical empathy</p>
             </div>
         </div>
+    </div>
 
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-            <span class="text-xs text-[#718096] tracking-widest uppercase">Scroll</span>
-            <svg class="w-5 h-5 text-[#57068c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-        </div>
-    </section>
-
-    <!-- Timeline Journey Section -->
-    <section id="journey" class="py-24 relative">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <span class="text-sm font-medium text-[#57068c] tracking-widest uppercase mb-4 block">The Fellowship</span>
-                <h2 class="section-title font-serif text-4xl sm:text-5xl font-bold text-[#1a1a2e] mb-6">A Year of Transformation</h2>
-                <div class="line-draw mx-auto" style="max-width: 100px;"></div>
+    <!-- INTERDISCIPLINARY BAND -->
+    <div class="feature-band fade-up">
+        <span class="section-label">The Architecture of Excellence</span>
+        <h2>An <em>Interdisciplinary World</em> — by Design</h2>
+        <p>
+            What distinguished Dr. Reisberg's team was not simply the quality of individual expertise — it was the purposeful integration of disciplines under a single clinical banner. Neurologists, psychiatrists, internal medicine physicians, and research psychologists worked in genuine daily collaboration. The result was a clinical culture that taught something no single-specialty posting ever could.
+        </p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="icon">🧠</span>
+                <h4>Neurodegenerative Pathology</h4>
+                <p>Deep immersion in the mechanisms, staging, and clinical trajectory of Alzheimer's disease and related dementias — at a team that had helped define the field's global standards.</p>
             </div>
-
-            <div class="relative">
-                <div class="timeline-line"></div>
-
-                <div class="space-y-16">
-                    <!-- Timeline Item 1 -->
-                    <div class="timeline-item flex gap-8 reveal">
-                        <div class="flex-shrink-0 pt-2">
-                            <div class="timeline-dot"></div>
-                        </div>
-                        <div class="glass-card p-8 rounded-2xl flex-1">
-                            <div class="flex items-center gap-3 mb-4">
-                                <span class="text-sm font-bold text-[#57068c] tracking-wider">FEBRUARY 2005</span>
-                                <div class="h-px flex-1 bg-gradient-to-r from-[#57068c]/20 to-transparent"></div>
-                            </div>
-                            <h3 class="font-serif text-2xl font-bold text-[#1a1a2e] mb-4">Arrival in New York</h3>
-                            <p class="text-[#4a5568] leading-relaxed">
-                                Stepped into a defining chapter at <strong class="text-[#57068c]">NYU Medical Center</strong> (now NYU Langone Health), joining the elite <em>Aging and Dementia Research Center</em> within the historic Millhauser Laboratories. A high-stakes environment at the absolute forefront of global neurocognitive research.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Timeline Item 2 -->
-                    <div class="timeline-item flex gap-8 reveal">
-                        <div class="flex-shrink-0 pt-2">
-                            <div class="timeline-dot"></div>
-                        </div>
-                        <div class="glass-card p-8 rounded-2xl flex-1">
-                            <div class="flex items-center gap-3 mb-4">
-                                <span class="text-sm font-bold text-[#57068c] tracking-wider">2005 — 2006</span>
-                                <div class="h-px flex-1 bg-gradient-to-r from-[#57068c]/20 to-transparent"></div>
-                            </div>
-                            <h3 class="font-serif text-2xl font-bold text-[#1a1a2e] mb-4">Intensive Research Tenure</h3>
-                            <p class="text-[#4a5568] leading-relaxed">
-                                Operated under the direct mentorship of <strong class="text-[#57068c]">Professor Barry Reisberg, MD</strong> — world-renowned pioneer in geriatric psychiatry. The days were grueling, stretching from dawn until late night, but the velocity of learning made every moment profoundly rewarding.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Timeline Item 3 -->
-                    <div class="timeline-item flex gap-8 reveal">
-                        <div class="flex-shrink-0 pt-2">
-                            <div class="timeline-dot"></div>
-                        </div>
-                        <div class="glass-card p-8 rounded-2xl flex-1">
-                            <div class="flex items-center gap-3 mb-4">
-                                <span class="text-sm font-bold text-[#57068c] tracking-wider">ONGOING</span>
-                                <div class="h-px flex-1 bg-gradient-to-r from-[#57068c]/20 to-transparent"></div>
-                            </div>
-                            <h3 class="font-serif text-2xl font-bold text-[#1a1a2e] mb-4">Dual Responsibility</h3>
-                            <p class="text-[#4a5568] leading-relaxed">
-                                Bridged academic clinical trials with premium personalized patient care. Managed demanding research workflows while facilitating Dr. Reisberg's private consultations in an elite NYU residential suite — requiring exceptional empathy, discretion, and operational coordination.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            <div class="feature-card">
+                <span class="icon">🔬</span>
+                <h4>Longitudinal Research Methods</h4>
+                <p>Structured assessment instruments, longitudinal data tracking, protocol compliance, and the discipline of rigorous clinical documentation that FDA-level research demands.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🏥</span>
+                <h4>Psychiatric–Neurological Interface</h4>
+                <p>Daily exposure to how psychiatric symptoms — depression, agitation, psychosis — emerge from and interact with neurodegenerative processes in aging populations.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🤝</span>
+                <h4>Elite Private Patient Care</h4>
+                <p>Supporting longitudinal consultations in a private clinical setting — developing the empathy, discretion, and communication depth that complex, high-stakes patient relationships require.</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Interdisciplinary Section -->
-    <section id="research" class="py-24 bg-[#f5f2ed] relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-[#57068c]/5 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-0 left-0 w-72 h-72 bg-[#f4b942]/5 rounded-full blur-3xl"></div>
-
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal">
-                    <span class="text-sm font-medium text-[#57068c] tracking-widest uppercase mb-4 block">Interdisciplinary Architecture</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-[#1a1a2e] mb-8 leading-tight">
-                        Where Disciplines <span class="gradient-text italic">Converge</span>
-                    </h2>
-                    <div class="line-draw mb-8" style="max-width: 150px;"></div>
-                    <p class="text-lg text-[#4a5568] leading-relaxed mb-8">
-                        Dr. Reisberg's team purposefully united leading specialists under a single clinical banner, creating a masterfully integrated framework that transformed my understanding of holistic patient care.
-                    </p>
-
-                    <div class="stagger-children grid grid-cols-2 gap-4">
-                        <div class="glass-card p-5 rounded-xl flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-lg bg-[#57068c]/10 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-6 h-6 text-[#57068c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-[#1a1a2e]">Neurology</h4>
-                                <p class="text-xs text-[#718096]">Brain pathology</p>
-                            </div>
-                        </div>
-                        <div class="glass-card p-5 rounded-xl flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-lg bg-[#f4b942]/10 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-6 h-6 text-[#f4b942]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-[#1a1a2e]">Internal Medicine</h4>
-                                <p class="text-xs text-[#718096]">Systemic care</p>
-                            </div>
-                        </div>
-                        <div class="glass-card p-5 rounded-xl flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-lg bg-[#57068c]/10 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-6 h-6 text-[#57068c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-[#1a1a2e]">Psychiatry</h4>
-                                <p class="text-xs text-[#718096]">Mental health</p>
-                            </div>
-                        </div>
-                        <div class="glass-card p-5 rounded-xl flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-lg bg-[#f4b942]/10 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-6 h-6 text-[#f4b942]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-[#1a1a2e]">Research Psychology</h4>
-                                <p class="text-xs text-[#718096]">Cognitive studies</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="reveal reveal-delay-2">
-                    <div class="relative">
-                        <div class="img-hover rounded-2xl shadow-2xl">
-                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" 
-                                 alt="Medical Team Collaboration" 
-                                 class="w-full aspect-[4/3] object-cover img-load"
-                                 onload="this.classList.add('loaded')">
-                        </div>
-                        <div class="absolute -bottom-8 -right-8 glass-card p-6 rounded-xl max-w-xs hidden lg:block">
-                            <div class="quote-mark">"</div>
-                            <p class="text-[#4a5568] text-sm italic leading-relaxed relative z-10">
-                                Complex cognitive conditions cannot be treated in isolation.
-                            </p>
-                            <p class="text-[#57068c] text-xs font-semibold mt-3">— Core Philosophy</p>
-                        </div>
-                    </div>
-                </div>
+    <!-- SKILLS -->
+    <div class="skills-section fade-up">
+        <span class="section-label">What This Fellowship Built</span>
+        <h2 class="section-title">Competencies Carried <em>Forward for Life</em></h2>
+        <div class="section-rule"></div>
+        <p style="font-size:1.02rem; color:var(--muted); line-height:1.85; max-width:720px;">
+            A fellowship at this level does not merely add skills to a CV — it restructures how a physician thinks. The clinical standards, research discipline, and interdisciplinary perspective absorbed at NYU became the lens through which every subsequent patient encounter was filtered.
+        </p>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h4>Neurocognitive Assessment</h4>
+                <p>Structured administration and interpretation of validated dementia assessment instruments — GDS, BCRS, MMSE, FAST staging — under the direct guidance of their originator.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Clinical Research Methodology</h4>
+                <p>Protocol development, participant tracking, data collection, and longitudinal case management within a rigorous academic research environment.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Alzheimer's Disease — Clinical Depth</h4>
+                <p>Advanced understanding of Alzheimer's pathophysiology, staging criteria, disease trajectory, and the therapeutic landscape as it existed at the research frontier.</p>
+            </div>
+            <div class="skill-card">
+                <h4>Interdisciplinary Clinical Thinking</h4>
+                <p>The habit of approaching complex patients through multiple disciplinary lenses simultaneously — neurological, psychiatric, internal medicine — rather than any single specialty framework.</p>
+            </div>
+            <div class="skill-card">
+                <h4>High-Stakes Patient Communication</h4>
+                <p>Working with patients and families managing devastating diagnoses — developing the clarity, empathy, and emotional composure that this context demands.</p>
+            </div>
+            <div class="skill-card">
+                <h4>International Research Standards</h4>
+                <p>Exposure to the documentation rigour, ethical standards, and scientific methodology that characterise world-class academic medical research in the United States.</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Mentorship Section -->
-    <section id="mentorship" class="py-24 relative">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <span class="text-sm font-medium text-[#57068c] tracking-widest uppercase mb-4 block">Mentorship</span>
-                <h2 class="section-title font-serif text-4xl sm:text-5xl font-bold text-[#1a1a2e] mb-6">Under the Guidance of a Pioneer</h2>
-                <div class="line-draw mx-auto" style="max-width: 100px;"></div>
-            </div>
+    <!-- LEGACY -->
+    <div class="legacy-band fade-up">
+        <span class="section-label">The Lasting Mark</span>
+        <h3>A Fellowship That <em>Changed Everything</em></h3>
+        <p>
+            The year at NYU was not simply another line on a CV. It was a professional crucible — the environment where a physician from Karachi absorbed the clinical standards, research rigour, and intellectual discipline of one of the world's great academic medical institutions. <strong>The meticulous tracking, the structured longitudinal methodology, the interdisciplinary clinical philosophy</strong> — these did not stay in New York. They came back to Pakistan, and they have shaped every clinical decision, every patient interaction, and every research endeavour since. The Reisberg standard, once internalised, does not leave you.
+        </p>
+    </div>
 
-            <div class="glass-card p-8 sm:p-12 rounded-3xl relative overflow-hidden reveal">
-                <div class="absolute top-0 right-0 w-64 h-64 bg-[#57068c]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+    <!-- BRIDGE -->
+    <div class="bridge-band fade-up">
+        <span class="section-label">What Came Next</span>
+        <h2 class="section-title">From New York to <em>West Virginia</em></h2>
+        <div class="section-rule"></div>
+        <p>
+            The NYU fellowship was the first chapter of an American journey that continued westward. From New York, I moved to <strong>Charleston Area Medical Center (CAMC) and West Virginia University</strong>, where a second and very different research experience awaited — FDA-regulated pharmaceutical drug trials, GCP compliance, and the operational mechanics of industrial-scale clinical research. Together, the two American postings created a research foundation that no single fellowship could have provided: neurocognitive science at NYU, and regulatory trial methodology at CAMC.
+        </p>
+        <p>
+            Both chapters of the American journey are part of the same formative arc — a Pakistani physician immersing himself in the highest standards of American academic medicine, and bringing those standards home.
+        </p>
+    </div>
 
-                <div class="relative z-10 grid md:grid-cols-3 gap-8 items-center">
-                    <div class="md:col-span-1">
-                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-[#57068c] to-[#6b0fad] p-1 shadow-xl">
-                            <div class="w-full h-full rounded-full bg-[#faf8f5] flex items-center justify-center">
-                                <span class="font-serif text-4xl font-bold text-[#57068c]">BR</span>
-                            </div>
-                        </div>
-                        <div class="text-center mt-4">
-                            <h3 class="font-serif text-xl font-bold text-[#1a1a2e]">Prof. Barry Reisberg</h3>
-                            <p class="text-sm text-[#718096] mt-1">MD, Professor of Psychiatry</p>
-                        </div>
-                    </div>
+</div>
 
-                    <div class="md:col-span-2 space-y-6">
-                        <div class="relative">
-                            <div class="quote-mark" style="font-size: 6rem; top: -30px;">"</div>
-                            <p class="text-lg text-[#4a5568] leading-relaxed relative z-10 pl-8">
-                                A world-renowned pioneer in geriatric psychiatry whose landmark work on dementia staging reshaped international clinical protocols. His unwavering commitment to excellence set the standard for an entire generation of researchers.
-                            </p>
-                        </div>
+<!-- PORTFOLIO NAV -->
+<div class="portfolio-nav">
+    <p class="nav-eyebrow">Professional Journey · Explore Other Chapters</p>
+    <h3>Continue Reading the Story</h3>
+    <p>Each chapter is part of a broader career built across specialties, institutions, and two continents.</p>
+    <div class="pill-links">
+        <a href="https://hamidfazal.github.io/" class="pill-link gold-fill">← Back to Portfolio</a>
+        <a href="https://hamidfazal.github.io/CAMC/" class="pill-link outline">CAMC — FDA Drug Trials →</a>
+        <a href="https://hamidfazal.github.io/IBS/" class="pill-link outline">IBS Chapter →</a>
+        <a href="https://hamidfazal.github.io/BIDE/" class="pill-link outline">BIDE →</a>
+        <a href="https://hamidfazal.github.io/KEH/" class="pill-link outline">Karwan-e-Hayat →</a>
+        <a href="https://hamidfazal.github.io/icu/" class="pill-link outline">ICU — Jamal Noor →</a>
+        <a href="https://hamidfazal.github.io/SSWAB-Trust-Kidney-Care/" class="pill-link outline">SSWAB Kidney Care →</a>
+        <a href="https://hamidfazal.github.io/community-outreach-/" class="pill-link outline">Community Outreach →</a>
+        <a href="https://hamidfazal.github.io/new-dashboard" class="pill-link outline">Clinical Reference Library →</a>
+    </div>
+</div>
 
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-4 py-2 rounded-full bg-[#57068c]/10 text-[#57068c] text-sm font-medium">Dementia Staging</span>
-                            <span class="px-4 py-2 rounded-full bg-[#f4b942]/10 text-[#b8860b] text-sm font-medium">Global Protocols</span>
-                            <span class="px-4 py-2 rounded-full bg-[#57068c]/10 text-[#57068c] text-sm font-medium">Geriatric Psychiatry</span>
-                            <span class="px-4 py-2 rounded-full bg-[#f4b942]/10 text-[#b8860b] text-sm font-medium">Neurocognitive Research</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>
+    <p>&copy; 2026 Dr. Hamid Fazal · MBBS · ECFMG Certified · USMLE Steps 1–2–3 &nbsp;|&nbsp; <a href="https://hamidfazal.github.io">hamidfazal.github.io</a></p>
+</footer>
 
-    <!-- Impact Metrics -->
-    <section class="py-24 bg-[#1a1a2e] relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2357068c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
-
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="text-center reveal">
-                    <div class="font-serif text-5xl sm:text-6xl font-bold gradient-text mb-2 counter" data-target="2005">2005</div>
-                    <p class="text-[#718096] text-sm tracking-wider uppercase">Year Began</p>
-                </div>
-                <div class="text-center reveal reveal-delay-1">
-                    <div class="font-serif text-5xl sm:text-6xl font-bold gradient-text mb-2 counter" data-target="4">4</div>
-                    <p class="text-[#718096] text-sm tracking-wider uppercase">Disciplines</p>
-                </div>
-                <div class="text-center reveal reveal-delay-2">
-                    <div class="font-serif text-5xl sm:text-6xl font-bold gradient-text mb-2">24/7</div>
-                    <p class="text-[#718096] text-sm tracking-wider uppercase">Dedication</p>
-                </div>
-                <div class="text-center reveal reveal-delay-3">
-                    <div class="font-serif text-5xl sm:text-6xl font-bold gradient-text mb-2">∞</div>
-                    <p class="text-[#718096] text-sm tracking-wider uppercase">Impact</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Legacy Section -->
-    <section id="legacy" class="py-24 relative">
-        <div class="max-w-5xl mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <span class="text-sm font-medium text-[#57068c] tracking-widest uppercase mb-4 block">Reflection</span>
-                <h2 class="section-title font-serif text-4xl sm:text-5xl font-bold text-[#1a1a2e] mb-6">A Foundation for Life</h2>
-                <div class="line-draw mx-auto" style="max-width: 100px;"></div>
-            </div>
-
-            <div class="space-y-8">
-                <div class="glass-card p-8 sm:p-10 rounded-2xl reveal">
-                    <p class="text-lg sm:text-xl text-[#4a5568] leading-relaxed">
-                        My time as a Clinical Research Fellow at NYU was a <strong class="text-[#57068c]">professional crucible</strong> that fundamentally solidified my trajectory as a physician. It instilled rigorous clinical discipline, advanced mastery of neurocognitive pathology, and a deep appreciation for structured, interdisciplinary healthcare delivery.
-                    </p>
-                </div>
-
-                <div class="grid sm:grid-cols-3 gap-6 stagger-children">
-                    <div class="glass-card p-6 rounded-xl text-center">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-[#57068c]/10 flex items-center justify-center mb-4">
-                            <svg class="w-7 h-7 text-[#57068c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
-                        <h4 class="font-serif text-lg font-bold text-[#1a1a2e] mb-2">Clinical Discipline</h4>
-                        <p class="text-sm text-[#718096]">Rigorous standards of excellence</p>
-                    </div>
-                    <div class="glass-card p-6 rounded-xl text-center">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-[#f4b942]/10 flex items-center justify-center mb-4">
-                            <svg class="w-7 h-7 text-[#f4b942]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                        </div>
-                        <h4 class="font-serif text-lg font-bold text-[#1a1a2e] mb-2">Pathology Mastery</h4>
-                        <p class="text-sm text-[#718096]">Neurocognitive expertise</p>
-                    </div>
-                    <div class="glass-card p-6 rounded-xl text-center">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-[#57068c]/10 flex items-center justify-center mb-4">
-                            <svg class="w-7 h-7 text-[#57068c]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                        </div>
-                        <h4 class="font-serif text-lg font-bold text-[#1a1a2e] mb-2">Holistic Care</h4>
-                        <p class="text-sm text-[#718096]">Patient-centric philosophy</p>
-                    </div>
-                </div>
-
-                <div class="glass-card p-8 sm:p-10 rounded-2xl reveal">
-                    <p class="text-lg text-[#4a5568] leading-relaxed">
-                        The elite standards of excellence, meticulous tracking, and comprehensive patient care methodologies mastered in New York became the <strong class="text-[#57068c]">foundational cornerstone</strong> of my clinical identity, driving my ongoing dedication to medical education, clinical excellence, and the impactful management of healthcare workflows.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer Summary -->
-    <footer class="py-16 bg-[#1a1a2e] relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#57068c]/10 to-transparent"></div>
-
-        <div class="max-w-5xl mx-auto px-6 relative z-10">
-            <div class="text-center mb-12">
-                <span class="text-sm font-medium text-[#f4b942] tracking-widest uppercase mb-4 block">Role Directory</span>
-                <h2 class="font-serif text-3xl font-bold text-white mb-4">Fellowship at a Glance</h2>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
-                <div class="glass-card bg-white/5 border-white/10 p-6 rounded-xl">
-                    <span class="block text-xs text-[#718096] uppercase tracking-wider mb-2">Institution</span>
-                    <span class="font-semibold text-white text-sm">NYU Medical Center / School of Medicine</span>
-                </div>
-                <div class="glass-card bg-white/5 border-white/10 p-6 rounded-xl">
-                    <span class="block text-xs text-[#718096] uppercase tracking-wider mb-2">Location</span>
-                    <span class="font-semibold text-white text-sm">Millhauser Laboratories — New York, NY</span>
-                </div>
-                <div class="glass-card bg-white/5 border-white/10 p-6 rounded-xl">
-                    <span class="block text-xs text-[#718096] uppercase tracking-wider mb-2">Principal Supervisor</span>
-                    <span class="font-semibold text-white text-sm">Prof. Barry Reisberg, MD (Psychiatry)</span>
-                </div>
-                <div class="glass-card bg-white/5 border-white/10 p-6 rounded-xl">
-                    <span class="block text-xs text-[#718096] uppercase tracking-wider mb-2">Collaborators</span>
-                    <span class="font-semibold text-white text-sm">Neurology, Internal Medicine, Psychiatry</span>
-                </div>
-            </div>
-
-            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#57068c] to-[#6b0fad] flex items-center justify-center">
-                        <span class="text-white font-serif text-xs font-bold">NY</span>
-                    </div>
-                    <span class="text-[#718096] text-sm">NYU Medical Center Fellowship</span>
-                </div>
-                <p class="text-[#718096] text-sm">2005 — 2006</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Intersection Observer for reveal animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-
-                    // Handle stagger children
-                    if (entry.target.classList.contains('stagger-children')) {
-                        entry.target.classList.add('visible');
-                    }
-
-                    // Handle line draws
-                    if (entry.target.classList.contains('line-draw')) {
-                        entry.target.classList.add('visible');
-                    }
-                }
-            });
-        }, observerOptions);
-
-        // Observe all reveal elements
-        document.querySelectorAll('.reveal, .stagger-children, .line-draw').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        let lastScroll = 0;
-
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-
-            if (currentScroll > 100) {
-                navbar.classList.add('bg-white/80', 'backdrop-blur-xl', 'shadow-sm');
-            } else {
-                navbar.classList.remove('bg-white/80', 'backdrop-blur-xl', 'shadow-sm');
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
             }
-
-            lastScroll = currentScroll;
         });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
 
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Parallax effect for hero
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const parallaxElements = document.querySelectorAll('.parallax-text');
-            parallaxElements.forEach(el => {
-                el.style.transform = `translateY(${scrolled * 0.5}px)`;
-            });
-        });
-
-        // Counter animation
-        const counters = document.querySelectorAll('.counter');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const target = parseInt(counter.getAttribute('data-target'));
-                    if (target) {
-                        let current = 0;
-                        const increment = target / 50;
-                        const timer = setInterval(() => {
-                            current += increment;
-                            if (current >= target) {
-                                counter.textContent = target;
-                                clearInterval(timer);
-                            } else {
-                                counter.textContent = Math.floor(current);
-                            }
-                        }, 30);
-                    }
-                    counterObserver.unobserve(counter);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        counters.forEach(counter => counterObserver.observe(counter));
-
-        // Magnetic button effect
-        document.querySelectorAll('.magnetic-btn').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-
-                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
-            });
-
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
-        });
-    </script>
 </body>
 </html>
+
